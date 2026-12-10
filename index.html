@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>Суши &amp; Пицца 🍣🍕 — доставка по пятницам</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#181b22;
+    --card-2:#20242d;
+    --line:#272c36;
+    --text:#eef1f5;
+    --muted:#8b93a1;
+    --accent:#ff5e3a;
+    --accent-soft:rgba(255,94,58,.14);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  body.locked{overflow:hidden}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;cursor:pointer}
+  input{font:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 12px}
+
+  /* ---------- Header ---------- */
+  .header{position:relative;padding:22px 16px 14px;background:radial-gradient(120% 100% at 50% 0%,#1b1f28 0%,var(--bg) 70%)}
+  .header-inner{max-width:1100px;margin:0 auto}
+  .admin-btn{
+    position:absolute;top:14px;right:14px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);
+    color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;
+    transition:.15s;
+  }
+  .admin-btn:hover,.admin-btn:active{color:var(--text);border-color:#3c434f}
+  h1{margin:0;font-size:clamp(25px,7vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:520px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:999px;padding:7px 12px;font-size:12.5px;color:#c6ccd6;
+  }
+  .badge-pill b{color:var(--text);font-weight:600}
+
+  /* ---------- Categories ---------- */
+  .cats{
+    position:sticky;top:0;z-index:30;
+    display:flex;gap:8px;overflow-x:auto;
+    padding:10px 12px;
+    background:rgba(15,17,21,.86);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+    scrollbar-width:none;
+  }
+  .cats::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;background:var(--card);border:1px solid var(--line);
+    color:#c3c9d3;border-radius:999px;padding:9px 14px;font-size:13.5px;
+    white-space:nowrap;transition:.15s;
+  }
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+
+  /* ---------- Menu ---------- */
+  .menu{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 12px 130px;max-width:1100px;margin:0 auto}
+  @media(min-width:640px){.menu{grid-template-columns:1fr 1fr;gap:14px;padding:18px 16px 130px}}
+  @media(min-width:1000px){.menu{grid-template-columns:repeat(3,1fr);gap:16px}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+  }
+  .thumb{
+    position:relative;aspect-ratio:4/3;
+    background:linear-gradient(135deg,#2a303b,#1b1f27);
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;overflow:hidden;
+  }
+  .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .tag{
+    position:absolute;top:10px;left:10px;z-index:2;
+    background:rgba(10,12,16,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.1);color:#fff;
+    font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:999px;letter-spacing:.01em;
+  }
+  .tag.hot{background:var(--accent);border-color:var(--accent)}
+  .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1;gap:4px}
+  .card-body h3{margin:0;font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .desc{margin:0;color:var(--muted);font-size:12.5px;line-height:1.4}
+  .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .price{color:var(--accent);font-weight:800;font-size:18px;white-space:nowrap}
+  .add-btn{
+    background:var(--accent-soft);border:1px solid rgba(255,94,58,.28);
+    color:var(--accent);border-radius:12px;padding:9px 14px;font-size:13.5px;font-weight:600;
+    transition:.15s;
+  }
+  .add-btn:active{transform:scale(.97)}
+  .stepper{display:flex;align-items:center;background:var(--card-2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .stepper button{
+    width:36px;height:36px;background:none;border:0;color:var(--text);
+    font-size:19px;line-height:1;display:grid;place-items:center;
+  }
+  .stepper button:active{background:rgba(255,255,255,.06)}
+  .stepper span{min-width:26px;text-align:center;font-weight:700;font-size:14px;color:var(--accent)}
+
+  /* ---------- Floating cart ---------- */
+  .cartbar{
+    position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);
+    width:calc(100% - 24px);max-width:520px;z-index:40;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:13px 16px;border:0;border-radius:16px;
+    background:linear-gradient(135deg,#ff7a45,#ff4f2b);color:#fff;
+    box-shadow:0 12px 30px rgba(255,94,58,.32);
+    transition:transform .25s,opacity .25s;
+  }
+  .cartbar.hidden{transform:translate(-50%,140%);opacity:0;pointer-events:none}
+  .cartbar-left{display:flex;align-items:center;gap:9px;font-weight:650;font-size:14.5px}
+  .cart-count{background:rgba(255,255,255,.24);border-radius:999px;padding:1px 9px;font-size:13px}
+  .cartbar-right{display:flex;align-items:center;gap:10px;font-weight:700}
+  .cartbar-right small{opacity:.85;font-weight:600;font-size:12.5px}
+
+  /* ---------- Sheet ---------- */
+  .backdrop{
+    position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:50;
+    opacity:0;pointer-events:none;transition:opacity .25s;
+  }
+  .backdrop.open{opacity:1;pointer-events:auto}
+  .sheet{
+    position:fixed;left:50%;bottom:0;z-index:55;
+    width:100%;max-width:560px;max-height:92vh;max-height:92dvh;
+    transform:translate(-50%,102%);
+    background:#12151b;border:1px solid var(--line);border-bottom:0;
+    border-radius:22px 22px 0 0;
+    display:flex;flex-direction:column;
+    transition:transform .3s cubic-bezier(.22,.8,.3,1);
+    box-shadow:0 -20px 60px rgba(0,0,0,.5);
+  }
+  .sheet.open{transform:translate(-50%,0)}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 12px}
+  .sheet-head h2{margin:0;font-size:19px;font-weight:700;letter-spacing:-.01em}
+  .close-btn{
+    width:34px;height:34px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
+    background:var(--card-2);color:#c3c9d3;font-size:17px;line-height:1;display:grid;place-items:center;
+  }
+  .sheet-body{overflow-y:auto;padding:0 16px 16px;-webkit-overflow-scrolling:touch}
+  .sheet-foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#12151b}
+  .empty{padding:26px 0;text-align:center;color:var(--muted);font-size:14px}
+
+  .cart-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(39,44,54,.7)}
+  .cart-item:last-of-type{border-bottom:0}
+  .ci-info{flex:1;min-width:0}
+  .ci-info b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ci-info small{color:var(--muted);font-size:12.5px}
+  .stepper.sm button{width:32px;height:32px;font-size:17px}
+  .stepper.sm span{min-width:22px;font-size:13px}
+
+  .divider{height:1px;background:var(--line);margin:16px 0}
+  .field{margin-bottom:12px}
+  .field-label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;font-weight:600;letter-spacing:.01em}
+  .field input{
+    width:100%;background:#0f1115;border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:12px 14px;font-size:15px;outline:none;transition:border-color .15s;
+  }
+  .field input::placeholder{color:#5f6672}
+  .field input:focus{border-color:var(--accent)}
+  .hidden{display:none !important}
+
+  .segmented{display:flex;gap:6px;background:#0f1115;border:1px solid var(--line);border-radius:12px;padding:4px}
+  .segmented button{
+    flex:1;border:0;background:none;color:var(--muted);
+    padding:9px 4px;border-radius:9px;font-size:12.5px;font-weight:600;line-height:1.25;
+  }
+  .segmented button.active{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px rgba(255,94,58,.3)}
+
+  .person-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 2px}
+  .person-row .hint{color:var(--muted);font-size:12px}
+
+  .total-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .total-row span{color:var(--muted);font-size:13.5px}
+  .total-row b{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--text)}
+  .primary{
+    width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:700;
+    background:var(--accent);color:#fff;transition:.15s;
+  }
+  .primary:active{transform:scale(.99);filter:brightness(.95)}
+  .primary:disabled{opacity:.6;pointer-events:none}
+  .note{color:#6f7783;font-size:11.5px;text-align:center;margin:10px 0 0}
+
+  /* ---------- Admin ---------- */
+  .admin{
+    position:fixed;inset:0;z-index:60;background:var(--bg);
+    overflow-y:auto;display:none;
+    padding-bottom:calc(30px + env(safe-area-inset-bottom));
+  }
+  .admin.open{display:block}
+  .admin-bar{
+    position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:12px 16px;background:rgba(15,17,21,.9);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  }
+  .back-btn{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600}
+  .admin-bar .who{font-size:12px;color:var(--muted)}
+  .admin-inner{max-width:760px;margin:0 auto;padding:16px}
+  .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px;font-size:16px;font-weight:700;letter-spacing:-.01em}
+  .section-title:first-child{margin-top:4px}
+  .section-title .count{color:var(--muted);font-size:12.5px;font-weight:600}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+  .sum-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+  .sum-row:last-child{border-bottom:0}
+  .sum-row .name{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sum-row .qty{flex:0 0 auto;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+  .sum-total{display:flex;align-items:baseline;justify-content:space-between;margin-top:12px;padding-top:14px;border-top:1px solid var(--line)}
+  .sum-total span{color:var(--muted);font-size:13px}
+  .sum-total b{font-size:24px;font-weight:800;color:var(--accent);letter-spacing:-.02em}
+  .sum-extra{margin:6px 0 0;color:var(--muted);font-size:12.5px}
+
+  .order{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .order-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .order-top b{font-size:15px}
+  .order-top time{color:var(--muted);font-size:11.5px;white-space:nowrap}
+  .order a.phone{color:var(--accent);text-decoration:none;font-weight:650;font-size:14px}
+  .order .meta{color:var(--muted);font-size:13px;margin-top:3px}
+  .order ul{list-style:none;margin:10px 0 0;padding:10px 0 0;border-top:1px dashed rgba(255,255,255,.07)}
+  .order li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;color:#c9cfd9}
+  .order li .q{color:var(--muted)}
+  .order-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+  .order-foot .sum{font-weight:800;font-size:16px}
+  .del-btn{background:rgba(229,72,77,.12);border:1px solid rgba(229,72,77,.3);color:#ff7b7f;border-radius:10px;padding:7px 12px;font-size:12.5px;font-weight:600}
+  .danger{
+    width:100%;border:1px solid rgba(229,72,77,.35);background:rgba(229,72,77,.1);
+    color:#ff6b70;border-radius:14px;padding:14px;font-weight:700;font-size:14.5px;
+  }
+  .danger:active{background:rgba(229,72,77,.18)}
+  .demo-note{background:rgba(255,196,0,.08);border:1px solid rgba(255,196,0,.22);color:#e9c46a;border-radius:12px;padding:10px 12px;font-size:12.5px;margin-bottom:14px}
+
+  /* ---------- Modals ---------- */
+  .modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72)}
+  .modal.open{display:flex}
+  .modal-card{
+    width:100%;max-width:380px;background:#171b22;border:1px solid var(--line);
+    border-radius:20px;padding:24px 20px;text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.6);
+    animation:pop .22s ease-out;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-card h3{margin:0 0 6px;font-size:19px;font-weight:750}
+  .modal-card p{margin:0 0 16px;color:var(--muted);font-size:13.5px}
+  .modal-emoji{font-size:44px;line-height:1;margin-bottom:8px}
+  .modal-card input{
+    width:100%;text-align:center;letter-spacing:.35em;font-size:20px;font-weight:700;
+    background:#0f1115;border:1px solid var(--line);color:var(--text);
+    border-radius:12px;padding:12px;outline:none;margin-bottom:6px;
+  }
+  .modal-card input:focus{border-color:var(--accent)}
+  .err{color:#ff6b70;font-size:12.5px;min-height:17px;margin:0 0 8px}
+  .modal-actions{display:flex;gap:8px;margin-top:6px}
+  .modal-actions button{flex:1;border-radius:12px;padding:12px;font-size:14px;font-weight:650;border:1px solid var(--line);background:var(--card-2)}
+  .modal-actions .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+  .modal-actions .ok.danger-ok{background:#e5484d;border-color:#e5484d}
+  .shake{animation:shake .3s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);
+    background:#232833;border:1px solid var(--line);color:var(--text);
+    padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:100;
+    opacity:0;pointer-events:none;transition:.2s;max-width:90vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .foot{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:#5f6672;font-size:12px;text-align:center}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <button class="admin-btn" data-action="admin-open" aria-label="Вход для администратора">🔐 Для админа</button>
+    <h1>Суши &amp; Пицца 🍣🍕</h1>
+    <p class="sub">Привозим свежие сеты и пиццу из города каждую пятницу</p>
+    <div class="badges">
+      <span class="badge-pill">🚚 <b>Доставка</b> / Самовывоз из магазина</span>
+      <span class="badge-pill">📅 Приём заказов <b>до четверга</b></span>
+    </div>
+  </div>
+</header>
+
+<nav class="cats" id="cats" aria-label="Категории меню"></nav>
+
+<main class="menu" id="menu"></main>
+
+<p class="foot">Заказы принимаем до четверга. Доставка и самовывоз — по пятницам.</p>
+
+<button class="cartbar hidden" id="cartbar" data-action="open-cart">
+  <span class="cartbar-left">🛒 Корзина <span class="cart-count" id="cartCount">0</span></span>
+  <span class="cartbar-right"><span id="cartTotal">0 ₽</span><small>Оформить →</small></span>
+</button>
+
+<div class="backdrop" id="backdrop" data-action="close-cart"></div>
+
+<!-- Cart sheet -->
+<section class="sheet" id="cartSheet" aria-label="Оформление заказа">
+  <div class="sheet-head">
+    <h2>🛒 Ваш заказ</h2>
+    <button class="close-btn" data-action="close-cart" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="sheet-body">
+    <div id="cartItems"></div>
+    <div class="divider"></div>
+
+    <div class="field">
+      <label class="field-label" for="nameInput">Ваше имя</label>
+      <input id="nameInput" type="text" placeholder="Например, Анна" autocomplete="name">
+    </div>
+    <div class="field">
+      <label class="field-label" for="phoneInput">Телефон</label>
+      <input id="phoneInput" type="tel" inputmode="tel" placeholder="+7 900 000-00-00" autocomplete="tel">
+    </div>
+
+    <div class="field">
+      <span class="field-label">Как получить заказ</span>
+      <div class="segmented" id="segmented">
+        <button class="active" data-action="type" data-type="delivery">🚚 Доставка по адресу</button>
+        <button data-action="type" data-type="pickup">🏪 Самовывоз из магазина</button>
+      </div>
+    </div>
+
+    <div class="field" id="addressField">
+      <label class="field-label" for="addressInput">Адрес доставки</label>
+      <input id="addressInput" type="text" placeholder="Улица, дом, квартира" autocomplete="street-address">
+    </div>
+
+    <div class="field">
+      <div class="person-row">
+        <div>
+          <div class="field-label" style="margin-bottom:2px">Количество персон (палочки)</div>
+          <div class="hint">Положим палочки по числу гостей</div>
+        </div>
+        <div class="stepper">
+          <button data-action="persons-dec" aria-label="Меньше персон">−</button>
+          <span id="personsCount">2</span>
+          <button data-action="persons-inc" aria-label="Больше персон">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sheet-foot">
+    <div class="total-row"><span>Итого к оплате</span><b id="sheetTotal">0 ₽</b></div>
+    <button class="primary" id="submitOrder" data-action="submit-order">✅ Подтвердить заказ</button>
+    <p class="note">Оплата при получении. Заказ готовим на пятницу.</p>
+  </div>
+</section>
+
+<!-- Admin -->
+<section class="admin" id="adminView" aria-label="Панель администратора">
+  <div class="admin-bar">
+    <button class="back-btn" data-action="admin-back">← Вернуться в меню</button>
+    <span class="who">🔐 Админ-панель</span>
+  </div>
+  <div class="admin-inner">
+    <div id="demoNote" class="demo-note hidden"></div>
+
+    <div class="section-title">
+      <span>📋 Сводка закупки на пятницу</span>
+      <span class="count" id="ordersCount"></span>
+    </div>
+    <div class="panel" id="summaryPanel"><div class="empty">Заказов пока нет</div></div>
+
+    <div class="section-title">
+      <span>👥 Список заказов по клиентам</span>
+    </div>
+    <div id="ordersList"><div class="empty">Заказов пока нет</div></div>
+
+    <div style="margin-top:18px">
+      <button class="danger" data-action="clear-all">🗑 Очистить список (Новая неделя)</button>
+    </div>
+  </div>
+</section>
+
+<!-- Thanks -->
+<div class="modal" id="thanksModal">
+  <div class="modal-card">
+    <div class="modal-emoji">🍣🎉</div>
+    <h3>Спасибо!</h3>
+    <p>Ваш заказ принят в работу на пятницу. Мы свяжемся с вами по телефону.</p>
+    <button class="primary" data-action="thanks-close">Отлично</button>
+  </div>
+</div>
+
+<!-- PIN -->
+<div class="modal" id="pinModal">
+  <div class="modal-card" id="pinCard">
+    <div class="modal-emoji">🔐</div>
+    <h3>Вход для админа</h3>
+    <p>Введите PIN-код</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off">
+    <p class="err" id="pinError"></p>
+    <div class="modal-actions">
+      <button data-action="pin-cancel">Отмена</button>
+      <button class="ok" data-action="pin-submit">Войти</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm -->
+<div class="modal" id="confirmModal">
+  <div class="modal-card">
+    <div class="modal-emoji" id="confirmEmoji">⚠️</div>
+    <h3 id="confirmTitle">Вы уверены?</h3>
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button data-action="confirm-cancel">Отмена</button>
+      <button class="ok danger-ok" id="confirmOk" data-action="confirm-ok">Удалить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ============================================================
+   НАСТРОЙКИ — меняйте только эти три строки
+   ============================================================ */
+const SUPABASE_URL = "ВСТАВИТЬ_URL";
+const SUPABASE_KEY = "ВСТАВИТЬ_ANON_KEY";
+const ADMIN_PIN = "1234"; // Пин-код для входа во вкладку администратора
+/* ============================================================ */
+
+/* ---------- Меню ---------- */
+const CATEGORIES = [
+  { id: "all",    label: "Все меню" },
+  { id: "sets",   label: "Сеты суши" },
+  { id: "rolls",  label: "Роллы" },
+  { id: "pizza",  label: "Пицца" },
+  { id: "drinks", label: "Напитки и соусы" }
+];
+
+const PRODUCTS = [
+  // Сеты суши
+  { id: "set-tokyo", cat: "sets", name: "Сет «Токио»", desc: "Лосось, тунец, угорь, огурец, рис, нори", price: 1890, tag: "24 шт.", emoji: "🍣",
+    img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=700&q=70" },
+  { id: "set-family", cat: "sets", name: "Сет «Семейный»", desc: "48 кусочков: Филадельфия, Калифорния, запечённые роллы", price: 2990, tag: "Хит", hot: true, emoji: "🍱",
+    img: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=700&q=70" },
+  { id: "set-philadelphia", cat: "sets", name: "Сет «Филадельфия»", desc: "16 кусочков с лососем и сливочным сыром", price: 1490, tag: "16 шт.", emoji: "🥢",
+    img: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=700&q=70" },
+
+  // Роллы
+  { id: "roll-philadelphia", cat: "rolls", name: "Филадельфия классик", desc: "Лосось, сливочный сыр, огурец, рис, нори", price: 590, tag: "8 шт.", emoji: "🍣",
+    img: "https://images.unsplash.com/photo-1611143669185-af224c5e3252?auto=format&fit=crop&w=700&q=70" },
+  { id: "roll-california", cat: "rolls", name: "Калифорния с крабом", desc: "Краб, авокадо, огурец, икра тобико, майонез", price: 450, tag: "8 шт.", emoji: "🍥",
+    img: "https://images.unsplash.com/photo-1583623025817-d180a2221d0a?auto=format&fit=crop&w=700&q=70" },
+  { id: "roll-baked-eel", cat: "rolls", name: "Запечённый ролл с угрём", desc: "Угорь, сливочный сыр, соус унаги, кунжут", price: 520, tag: "Хит", hot: true, emoji: "🔥",
+    img: "https://images.unsplash.com/photo-1617196034183-421b4917c92d?auto=format&fit=crop&w=700&q=70" },
+
+  // Пицца
+  { id: "pizza-pepperoni", cat: "pizza", name: "Пицца Пепперони", desc: "Пепперони, моцарелла, томатный соус, орегано", price: 690, tag: "30 см", hot: true, emoji: "🍕",
+    img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=70" },
+  { id: "pizza-margherita", cat: "pizza", name: "Пицца Маргарита", desc: "Моцарелла, томаты, базилик, оливковое масло", price: 590, tag: "30 см", emoji: "🍕",
+    img: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=70" },
+  { id: "pizza-four-cheese", cat: "pizza", name: "Пицца Четыре сыра", desc: "Моцарелла, пармезан, дор-блю, чеддер", price: 750, tag: "30 см", emoji: "🧀",
+    img: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=70" },
+
+  // Напитки и соусы
+  { id: "drink-cola", cat: "drinks", name: "Кола", desc: "Классическая, хорошо охлаждённая", price: 120, tag: "0,5 л", emoji: "🥤",
+    img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=700&q=70" },
+  { id: "drink-morse", cat: "drinks", name: "Морс клюквенный", desc: "Домашний, с кислинкой", price: 150, tag: "0,5 л", emoji: "🧃",
+    img: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=70" },
+  { id: "sauce-spicy", cat: "drinks", name: "Соус спайси", desc: "Острый, к роллам и сетам", price: 60, tag: "50 г", emoji: "🌶️",
+    img: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?auto=format&fit=crop&w=700&q=70" }
+];
+
+/* ---------- База данных: Supabase или демо на localStorage ---------- */
+const LS_ORDERS = "sushi_orders_v1";
+const LS_CART = "sushi_cart_v1";
+const TABLESQL = `create table if not exists orders (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  customer_name text not null,
+  phone text not null,
+  delivery_type text not null check (delivery_type in ('delivery','pickup')),
+  address text,
+  persons int not null default 1,
+  items jsonb not null,
+  total int not null
+);
+alter table orders enable row level security;
+create policy "orders_insert" on orders for insert to anon with check (true);
+create policy "orders_select" on orders for select to anon using (true);
+create policy "orders_delete" on orders for delete to anon using (true);`;
+
+const supabaseReady =
+  /^https?:\/\//.test(SUPABASE_URL) &&
+  !SUPABASE_URL.includes("ВСТАВИТЬ") &&
+  SUPABASE_KEY.length > 30 &&
+  !SUPABASE_KEY.includes("ВСТАВИТЬ") &&
+  typeof window.supabase !== "undefined";
+
+let sb = null;
+if (supabaseReady) {
+  try { sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }
+  catch (e) { console.warn("Supabase не подключён, включён демо-режим:", e); }
+}
+const DEMO = !sb;
+
+const readLS = (key, fallback) => {
+  try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+  catch (e) { return fallback; }
+};
+const writeLS = (key, value) => {
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+};
+
+function normalizeOrder(row) {
+  const items = Array.isArray(row.items) ? row.items : [];
+  return {
+    id: row.id,
+    created_at: row.created_at || new Date().toISOString(),
+    name: row.customer_name || row.name || "Без имени",
+    phone: row.phone || "",
+    delivery: row.delivery_type === "pickup" ? "pickup" : "delivery",
+    address: row.address || "",
+    persons: Number(row.persons) || 1,
+    items: items.map(i => ({ name: String(i.name), price: Number(i.price) || 0, qty: Number(i.qty) || 0 })),
+    total: Number(row.total) || items.reduce((s, i) => s + (Number(i.price) || 0) * (Number(i.qty) || 0), 0)
+  };
+}
+
+const db = {
+  async list() {
+    if (DEMO) return readLS(LS_ORDERS, []).map(normalizeOrder);
+    const { data, error } = await sb.from("orders").select("*").order("created_at", { ascending: false });
+    if (error) throw error;
+    return (data || []).map(normalizeOrder);
+  },
+  async add(order) {
+    if (DEMO) {
+      const list = readLS(LS_ORDERS, []);
+      list.unshift(order);
+      writeLS(LS_ORDERS, list);
+      return order;
+    }
+    const { data, error } = await sb.from("orders").insert({
+      customer_name: order.name,
+      phone: order.phone,
+      delivery_type: order.delivery,
+      address: order.address || null,
+      persons: order.persons,
+      items: order.items,
+      total: order.total
+    }).select().single();
+    if (error) throw error;
+    return normalizeOrder(data);
+  },
+  async remove(id) {
+    if (DEMO) {
+      writeLS(LS_ORDERS, readLS(LS_ORDERS, []).filter(o => o.id !== id));
+      return;
+    }
+    const { error } = await sb.from("orders").delete().eq("id", id);
+    if (error) throw error;
+  },
+  async clear() {
+    if (DEMO) { writeLS(LS_ORDERS, []); return; }
+    const { error } = await sb.from("orders").delete().not("id", "is", null);
+    if (error) throw error;
+  }
+};
+
+/* ---------- Состояние ---------- */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = n => new Intl.NumberFormat("ru-RU").format(Math.round(n)) + " ₽";
+const productById = id => PRODUCTS.find(p => p.id === id);
+
+let cart = readLS(LS_CART, {});
+cart = Object.fromEntries(Object.entries(cart).filter(([id, q]) => productById(id) && q > 0));
+let activeCat = "all";
+let deliveryType = "delivery";
+let persons = 2;
+let orders = [];
+let adminOpen = false;
+let cartOpen = false;
+let busy = false;
+
+const cartCount = () => Object.values(cart).reduce((s, q) => s + q, 0);
+const cartTotal = () => Object.entries(cart)
+  .reduce((s, [id, q]) => s + (productById(id)?.price || 0) * q, 0);
+const cartItems = () => Object.entries(cart).map(([id, qty]) => {
+  const p = productById(id);
+  return { name: p.name, price: p.price, qty };
+});
+
+/* ---------- Меню ---------- */
+const catsEl = $("#cats");
+const menuEl = $("#menu");
+
+function renderCats() {
+  catsEl.innerHTML = CATEGORIES.map(c =>
+    `<button class="chip${c.id === activeCat ? " active" : ""}" data-action="cat" data-cat="${c.id}">${c.label}</button>`
+  ).join("");
+}
+
+function controlHTML(id) {
+  const q = cart[id] || 0;
+  if (!q) return `<button class="add-btn" data-action="add" data-id="${id}">+ В корзину</button>`;
+  return `<div class="stepper">
+      <button data-action="dec" data-id="${id}" aria-label="Убрать одну">−</button>
+      <span>${q}</span>
+      <button data-action="inc" data-id="${id}" aria-label="Добавить одну">+</button>
+    </div>`;
+}
+
+function renderMenu() {
+  const list = PRODUCTS.filter(p => activeCat === "all" || p.cat === activeCat);
+  menuEl.innerHTML = list.map(p => `
+    <article class="card">
+      <div class="thumb">
+        <span aria-hidden="true">${p.emoji}</span>
+        <img src="${p.img}" alt="${esc(p.name)}" loading="lazy" onerror="this.remove()">
+        <span class="tag${p.hot ? " hot" : ""}">${esc(p.tag)}</span>
+      </div>
+      <div class="card-body">
+        <h3>${esc(p.name)}</h3>
+        <p class="desc">${esc(p.desc)}</p>
+        <div class="card-foot">
+          <span class="price">${money(p.price)}</span>
+          <div data-control="${p.id}">${controlHTML(p.id)}</div>
+        </div>
+      </div>
+    </article>`).join("");
+}
+
+function syncMenuControls() {
+  document.querySelectorAll("[data-control]").forEach(el => {
+    el.innerHTML = controlHTML(el.dataset.control);
+  });
+}
+
+/* ---------- Корзина ---------- */
+const cartbar = $("#cartbar");
+const sheet = $("#cartSheet");
+const backdrop = $("#backdrop");
+
+function syncCartbar() {
+  const n = cartCount();
+  $("#cartCount").textContent = n;
+  $("#cartTotal").textContent = money(cartTotal());
+  cartbar.classList.toggle("hidden", n === 0 || cartOpen || adminOpen);
+}
+
+function renderCart() {
+  const box = $("#cartItems");
+  if (!cartCount()) {
+    box.innerHTML = `<div class="empty">Корзина пуста.<br>Добавьте блюда из меню 🙂</div>`;
+  } else {
+    box.innerHTML = Object.entries(cart).map(([id, qty]) => {
+      const p = productById(id);
+      return `<div class="cart-item">
+        <div class="ci-info">
+          <b>${esc(p.name)}</b>
+          <small>${esc(p.tag)} · ${money(p.price)}</small>
+        </div>
+        <div class="stepper sm">
+          <button data-action="dec" data-id="${id}" aria-label="Убрать одну">−</button>
+          <span>${qty}</span>
+          <button data-action="inc" data-id="${id}" aria-label="Добавить одну">+</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+  $("#sheetTotal").textContent = money(cartTotal());
+  $("#personsCount").textContent = persons;
+  $("#submitOrder").disabled = cartCount() === 0;
+}
+
+function changeQty(id, delta) {
+  const p = productById(id);
+  if (!p) return;
+  const next = (cart[id] || 0) + delta;
+  if (next <= 0) delete cart[id]; else cart[id] = Math.min(next, 99);
+  writeLS(LS_CART, cart);
+  syncMenuControls();
+  syncCartbar();
+  renderCart();
+}
+
+function openCart() {
+  if (!cartCount() || adminOpen) return;
+  cartOpen = true;
+  sheet.classList.add("open");
+  backdrop.classList.add("open");
+  syncCartbar();
+  updateScrollLock();
+  renderCart();
+}
+
+function closeCart() {
+  cartOpen = false;
+  sheet.classList.remove("open");
+  backdrop.classList.remove("open");
+  syncCartbar();
+  updateScrollLock();
+}
+
+function updateScrollLock() {
+  const locked = cartOpen || adminOpen ||
+    $("#pinModal").classList.contains("open") ||
+    $("#thanksModal").classList.contains("open") ||
+    $("#confirmModal").classList.contains("open");
+  document.body.classList.toggle("locked", locked);
+}
+
+/* ---------- Уведомления ---------- */
+let toastTimer;
+function toast(text) {
+  const el = $("#toast");
+  el.textContent = text;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* ---------- Подтверждение ---------- */
+let confirmResolve = null;
+function askConfirm({ title, text, okLabel = "Удалить", emoji = "⚠️" }) {
+  $("#confirmTitle").textContent = title;
+  $("#confirmText").textContent = text;
+  $("#confirmOk").textContent = okLabel;
+  $("#confirmEmoji").textContent = emoji;
+  $("#confirmModal").classList.add("open");
+  updateScrollLock();
+  return new Promise(resolve => { confirmResolve = resolve; });
+}
+function closeConfirm(result) {
+  $("#confirmModal").classList.remove("open");
+  updateScrollLock();
+  if (confirmResolve) { confirmResolve(result); confirmResolve = null; }
+}
+
+/* ---------- Оформление заказа ---------- */
+function setDeliveryType(type) {
+  deliveryType = type;
+  document.querySelectorAll("#segmented button").forEach(b =>
+    b.classList.toggle("active", b.dataset.type === type)
+  );
+  const addr = $("#addressField");
+  addr.classList.toggle("hidden", type === "pickup");
+}
+
+function validateOrder() {
+  const name = $("#nameInput").value.trim();
+  const phone = $("#phoneInput").value.trim();
+  const digits = phone.replace(/\D/g, "");
+  const address = $("#addressInput").value.trim();
+  if (!cartCount()) { toast("Корзина пуста"); return null; }
+  if (name.length < 2) { toast("Введите ваше имя"); $("#nameInput").focus(); return null; }
+  if (digits.length < 10) { toast("Введите телефон"); $("#phoneInput").focus(); return null; }
+  if (deliveryType === "delivery" && address.length < 5) {
+    toast("Введите адрес доставки");
+    $("#addressInput").focus();
+    return null;
+  }
+  return {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
+    created_at: new Date().toISOString(),
+    name, phone,
+    delivery: deliveryType,
+    address: deliveryType === "delivery" ? address : "",
+    persons: Math.max(1, persons),
+    items: cartItems(),
+    total: cartTotal()
+  };
+}
+
+async function submitOrder() {
+  if (busy) return;
+  const order = validateOrder();
+  if (!order) return;
+  busy = true;
+  const btn = $("#submitOrder");
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Сохраняем…";
+  try {
+    await db.add(order);
+    cart = {};
+    writeLS(LS_CART, cart);
+    syncMenuControls();
+    syncCartbar();
+    renderCart();
+    closeCart();
+    $("#nameInput").value = "";
+    $("#phoneInput").value = "";
+    $("#addressInput").value = "";
+    persons = 2;
+    $("#thanksModal").classList.add("open");
+    updateScrollLock();
+  } catch (e) {
+    console.error(e);
+    toast("Не удалось сохранить заказ. Попробуйте ещё раз");
+  } finally {
+    btn.textContent = label;
+    btn.disabled = cartCount() === 0;
+    busy = false;
+  }
+}
+
+/* ---------- Админка ---------- */
+function openPin() {
+  $("#pinError").textContent = "";
+  $("#pinInput").value = "";
+  $("#pinModal").classList.add("open");
+  updateScrollLock();
+  setTimeout(() => $("#pinInput").focus(), 80);
+}
+
+function closePin() {
+  $("#pinModal").classList.remove("open");
+  updateScrollLock();
+}
+
+function tryPin() {
+  if ($("#pinInput").value.trim() === ADMIN_PIN) {
+    closePin();
+    openAdmin();
+  } else {
+    $("#pinError").textContent = "Неверный PIN-код";
+    $("#pinCard").classList.remove("shake");
+    void $("#pinCard").offsetWidth;
+    $("#pinCard").classList.add("shake");
+    $("#pinInput").value = "";
+  }
+}
+
+async function openAdmin() {
+  adminOpen = true;
+  $("#adminView").classList.add("open");
+  $("#adminView").scrollTop = 0;
+  updateScrollLock();
+  syncCartbar();
+  $("#demoNote").classList.toggle("hidden", !DEMO);
+  if (DEMO) {
+    $("#demoNote").textContent = "Демо-режим: ключи Supabase не вписаны, заказы хранятся в этом браузере. Вставьте SUPABASE_URL и SUPABASE_KEY в начало скрипта — заказы начнут попадать в облако.";
+  }
+  $("#summaryPanel").innerHTML = `<div class="empty">Загружаем заказы…</div>`;
+  $("#ordersList").innerHTML = "";
+  $("#ordersCount").textContent = "";
+  try {
+    orders = await db.list();
+    renderAdmin();
+  } catch (e) {
+    console.error(e);
+    $("#summaryPanel").innerHTML = `<div class="empty">Не удалось загрузить заказы.<br>Проверьте ключи и таблицу в Supabase.</div>`;
+  }
+}
+
+function closeAdmin() {
+  adminOpen = false;
+  $("#adminView").classList.remove("open");
+  updateScrollLock();
+  syncCartbar();
+}
+
+function formatTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  return d.toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+const formatTimeFull = iso => {
+  const d = new Date(iso);
+  if (isNaN(d)) return "";
+  return "пт, " + d.toLocaleString("ru-RU", { day: "2-digit", month: "long", hour: "2-digit", minute: "2-digit" });
+};
+
+function renderAdmin() {
+  const total = orders.reduce((s, o) => s + o.total, 0);
+  const personsTotal = orders.reduce((s, o) => s + (o.persons || 0), 0);
+  $("#ordersCount").textContent = orders.length ? `${orders.length} заказ(ов)` : "";
+
+  // Сводка закупки
+  const agg = new Map();
+  orders.forEach(o => o.items.forEach(i => {
+    agg.set(i.name, (agg.get(i.name) || 0) + i.qty);
+  }));
+  const rows = [...agg.entries()].sort((a, b) => b[1] - a[1]);
+
+  $("#summaryPanel").innerHTML = rows.length ? `
+    ${rows.map(([name, qty]) => `
+      <div class="sum-row"><span class="name">${esc(name)}</span><span class="qty">${qty} шт.</span></div>
+    `).join("")}
+    <div class="sum-total"><span>Общая сумма заказов</span><b>${money(total)}</b></div>
+    <p class="sum-extra">🥢 Всего персон: ${personsTotal}</p>
+  ` : `<div class="empty">Заказов пока нет</div>`;
+
+  // Список заказов
+  $("#ordersList").innerHTML = orders.length ? orders.map(o => `
+    <article class="order">
+      <div class="order-top">
+        <div>
+          <b>${esc(o.name)}</b>
+          <div><a class="phone" href="tel:${esc(o.phone.replace(/[^\d+]/g, ""))}">${esc(o.phone)}</a></div>
+        </div>
+        <time datetime="${esc(o.created_at)}">${esc(formatTime(o.created_at))}</time>
+      </div>
+      <div class="meta">
+        ${o.delivery === "pickup" ? "🏪 Самовывоз из магазина" : "🚚 Доставка: " + esc(o.address || "адрес не указан")}
+        · 🥢 ${o.persons} перс.
+      </div>
+      <ul>
+        ${o.items.map(i => `<li><span>${esc(i.name)}</span><span class="q">${i.qty} × ${money(i.price)}</span></li>`).join("")}
+      </ul>
+      <div class="order-foot">
+        <span class="sum">${money(o.total)}</span>
+        <button class="del-btn" data-action="delete-order" data-id="${esc(o.id)}">Удалить</button>
+      </div>
+    </article>
+  `).join("") : `<div class="empty">Заказов пока нет</div>`;
+}
+
+async function deleteOrder(id) {
+  const ok = await askConfirm({
+    title: "Удалить заказ?",
+    text: "Заказ исчезнет из списка и из сводки закупки.",
+    okLabel: "Удалить"
+  });
+  if (!ok) return;
+  try {
+    await db.remove(id);
+    orders = orders.filter(o => o.id !== id);
+    renderAdmin();
+    toast("Заказ удалён");
+  } catch (e) {
+    console.error(e);
+    toast("Не удалось удалить заказ");
+  }
+}
+
+async function clearAll() {
+  if (!orders.length) { toast("Список уже пуст"); return; }
+  const ok = await askConfirm({
+    title: "Начать новую неделю?",
+    text: `Все заказы (${orders.length}) будут удалены без возможности восстановления.`,
+    okLabel: "Очистить",
+    emoji: "🗑"
+  });
+  if (!ok) return;
+  try {
+    await db.clear();
+    orders = [];
+    renderAdmin();
+    toast("Список очищен");
+  } catch (e) {
+    console.error(e);
+    toast("Не удалось очистить список");
+  }
+}
+
+/* ---------- События ---------- */
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-action]");
+  if (!el) return;
+  const action = el.dataset.action;
+
+  switch (action) {
+    case "cat":
+      activeCat = el.dataset.cat;
+      renderCats();
+      renderMenu();
+      break;
+    case "add": changeQty(el.dataset.id, 1); break;
+    case "inc": changeQty(el.dataset.id, 1); break;
+    case "dec": changeQty(el.dataset.id, -1); break;
+    case "open-cart": openCart(); break;
+    case "close-cart": closeCart(); break;
+    case "type": setDeliveryType(el.dataset.type); break;
+    case "persons-inc":
+      persons = Math.min(30, persons + 1);
+      $("#personsCount").textContent = persons;
+      break;
+    case "persons-dec":
+      persons = Math.max(1, persons - 1);
+      $("#personsCount").textContent = persons;
+      break;
+    case "submit-order": submitOrder(); break;
+    case "thanks-close":
+      $("#thanksModal").classList.remove("open");
+      updateScrollLock();
+      break;
+    case "admin-open": openPin(); break;
+    case "pin-cancel": closePin(); break;
+    case "pin-submit": tryPin(); break;
+    case "admin-back": closeAdmin(); break;
+    case "delete-order": deleteOrder(el.dataset.id); break;
+    case "clear-all": clearAll(); break;
+    case "confirm-ok": closeConfirm(true); break;
+    case "confirm-cancel": closeConfirm(false); break;
+  }
+});
+
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  if ($("#pinModal").classList.contains("open")) { e.preventDefault(); tryPin(); }
+  else if (cartOpen) { e.preventDefault(); submitOrder(); }
+  else if ($("#confirmModal").classList.contains("open")) { e.preventDefault(); closeConfirm(true); }
+});
+
+$("#pinModal").addEventListener("click", e => { if (e.target.id === "pinModal") closePin(); });
+$("#thanksModal").addEventListener("click", e => {
+  if (e.target.id === "thanksModal") { $("#thanksModal").classList.remove("open"); updateScrollLock(); }
+});
+
+/* ---------- Запуск ---------- */
+renderCats();
+renderMenu();
+renderCart();
+syncCartbar();
+if (DEMO) {
+  console.log("%cДемо-режим: заказы хранятся в localStorage браузера.", "color:#e9c46a");
+}
+console.log("%cГотовый SQL для Supabase:", "font-weight:bold;color:#ff5e3a", "\n" + TABLESQL);
+
+/* ============================================================================
+   SQL ДЛЯ БЫСТРОГО СОЗДАНИЯ ТАБЛИЦЫ orders В SUPABASE
+   Выполните один раз в Supabase → SQL Editor → New query → Run,
+   затем вставьте SUPABASE_URL и SUPABASE_KEY в начало этого скрипта.
+
+create table if not exists orders (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  customer_name text not null,
+  phone text not null,
+  delivery_type text not null check (delivery_type in ('delivery','pickup')),
+  address text,
+  persons int not null default 1,
+  items jsonb not null,
+  total int not null
+);
+
+alter table orders enable row level security;
+
+create policy "orders_insert" on orders for insert to anon with check (true);
+create policy "orders_select" on orders for select to anon using (true);
+create policy "orders_delete" on orders for delete to anon using (true);
+
+   Важно: эти политики открывают таблицу для всех, у кого есть anon-ключ
+   (он виден на сайте). Для настоящего запуска лучше перенести чтение
+   и удаление заказов на серверную функцию с проверкой админа.
+   ============================================================================ */
+</script>
+</body>
+</html>

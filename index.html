@@ -37,13 +37,13 @@
   .header{position:relative;padding:22px 16px 14px;background:radial-gradient(120% 100% at 50% 0%,#1b1f28 0%,var(--bg) 70%)}
   .header-inner{max-width:1100px;margin:0 auto}
   .admin-btn{
-    position:absolute;top:14px;right:14px;
     background:rgba(255,255,255,.04);border:1px solid var(--line);
     color:var(--muted);border-radius:999px;padding:5px 11px;font-size:12px;
     transition:.15s;
   }
   .admin-btn:hover,.admin-btn:active{color:var(--text);border-color:#3c434f}
-  h1{margin:0;font-size:clamp(25px,7vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  h1{margin:0;padding-right:0;font-size:clamp(25px,7vw,40px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .topline{display:flex;justify-content:flex-end;margin-bottom:4px}
   .sub{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:520px}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
   .badge-pill{
@@ -57,7 +57,7 @@
   .cats{
     position:sticky;top:0;z-index:30;
     display:flex;gap:8px;overflow-x:auto;
-    padding:10px 12px;
+    padding:10px max(12px, calc((100% - 1100px) / 2 + 12px));
     background:rgba(15,17,21,.86);
     -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
     border-bottom:1px solid var(--line);
@@ -285,7 +285,9 @@
 
 <header class="header">
   <div class="header-inner">
-    <button class="admin-btn" data-action="admin-open" aria-label="Вход для администратора">🔐 Для админа</button>
+    <div class="topline">
+      <button class="admin-btn" data-action="admin-open" aria-label="Вход для администратора">🔐 Для админа</button>
+    </div>
     <h1>Суши &amp; Пицца 🍣🍕</h1>
     <p class="sub">Привозим свежие сеты и пиццу из города каждую пятницу</p>
     <div class="badges">
@@ -758,7 +760,13 @@ function setDeliveryType(type) {
   addr.classList.toggle("hidden", type === "pickup");
 }
 
+function currentDeliveryType() {
+  const active = document.querySelector("#segmented button.active");
+  return active ? active.dataset.type : deliveryType;
+}
+
 function validateOrder() {
+  const type = currentDeliveryType();
   const name = $("#nameInput").value.trim();
   const phone = $("#phoneInput").value.trim();
   const digits = phone.replace(/\D/g, "");
@@ -766,7 +774,7 @@ function validateOrder() {
   if (!cartCount()) { toast("Корзина пуста"); return null; }
   if (name.length < 2) { toast("Введите ваше имя"); $("#nameInput").focus(); return null; }
   if (digits.length < 10) { toast("Введите телефон"); $("#phoneInput").focus(); return null; }
-  if (deliveryType === "delivery" && address.length < 5) {
+  if (type === "delivery" && address.length < 5) {
     toast("Введите адрес доставки");
     $("#addressInput").focus();
     return null;
@@ -775,8 +783,8 @@ function validateOrder() {
     id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()),
     created_at: new Date().toISOString(),
     name, phone,
-    delivery: deliveryType,
-    address: deliveryType === "delivery" ? address : "",
+    delivery: type,
+    address: type === "delivery" ? address : "",
     persons: Math.max(1, persons),
     items: cartItems(),
     total: cartTotal()
@@ -804,6 +812,7 @@ async function submitOrder() {
     $("#phoneInput").value = "";
     $("#addressInput").value = "";
     persons = 2;
+    setDeliveryType("delivery");
     $("#thanksModal").classList.add("open");
     updateScrollLock();
   } catch (e) {
